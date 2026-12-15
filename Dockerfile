@@ -1,4 +1,4 @@
-ARG BASE_IMAGE=docker/sandbox-templates:shell-docker
+ARG BASE_IMAGE=docker/sandbox-templates:shell-docker-0.10.0
 FROM ${BASE_IMAGE}
 
 ARG BASE_IMAGE
@@ -9,7 +9,7 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/* && \
     ln -sf "$(command -v fdfind)" /usr/local/bin/fd
 
-ARG PI_VERSION=latest
+ARG PI_VERSION=1.10.0
 
 USER root
 ADD --chmod=644 https://registry.npmjs.org/@earendil-works%2Fpi-coding-agent/${PI_VERSION} /tmp/pi-latest.json
