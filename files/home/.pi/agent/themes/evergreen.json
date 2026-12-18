@@ -8,7 +8,10 @@
     "moss_mid": "#5f6b4b",
     "pine_dark": "#3e4837",
     "forest_shadow": "#222b1d",
-    "deep_shadow": "#1b2112"
+    "deep_shadow": "#1b2112",
+    "logo_top": "leaf_bright",
+    "logo_left": "sage_mid",
+    "logo_right": "sage_light"
   },
   "colors": {
     "accent": "leaf_bright",
