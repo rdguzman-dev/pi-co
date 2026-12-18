@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/src/modes/interactive/theme/theme-schema.json",
+  "name": "evergreen",
+  "vars": {
+    "leaf_bright": "#cdd8b3",
+    "sage_light": "#abb68a",
+    "sage_mid": "#839164",
+    "moss_mid": "#5f6b4b",
+    "pine_dark": "#3e4837",
+    "forest_shadow": "#222b1d",
+    "deep_shadow": "#1b2112"
+  },
+  "colors": {
+    "accent": "leaf_bright",
+    "border": "sage_mid",
+    "borderAccent": "sage_light",
+    "borderMuted": "pine_dark",
+    "success": "sage_light",
+    "error": "leaf_bright",
+    "warning": "sage_mid",
+    "muted": "sage_mid",
+    "dim": "moss_mid",
+    "text": "leaf_bright",
+    "thinkingText": "sage_light",
+
+    "selectedBg": "pine_dark",
+    "scrollbarThumb": "pine_dark",
+    "searchMatchBg": "pine_dark",
+    "searchMatchText": "leaf_bright",
+    "userMessageBg": "forest_shadow",
+    "userMessageText": "leaf_bright",
+    "customMessageBg": "deep_shadow",
+    "customMessageText": "leaf_bright",
+    "customMessageLabel": "sage_light",
+    "toolPendingBg": "deep_shadow",
+    "toolSuccessBg": "forest_shadow",
+    "toolErrorBg": "pine_dark",
+    "toolTitle": "leaf_bright",
+    "toolOutput": "sage_light",
+
+    "mdHeading": "leaf_bright",
+    "mdLink": "sage_light",
+    "mdLinkUrl": "sage_mid",
+    "mdCode": "leaf_bright",
+    "mdCodeBlock": "sage_light",
+    "mdCodeBlockBorder": "moss_mid",
+    "mdQuote": "sage_mid",
+    "mdQuoteBorder": "moss_mid",
+    "mdHr": "moss_mid",
+    "mdListBullet": "sage_light",
+
+    "toolDiffAdded": "sage_light",
+    "toolDiffRemoved": "sage_mid",
+    "toolDiffContext": "moss_mid",
+
+    "syntaxComment": "moss_mid",
+    "syntaxKeyword": "leaf_bright",
+    "syntaxFunction": "sage_light",
+    "syntaxVariable": "leaf_bright",
+    "syntaxString": "sage_light",
+    "syntaxNumber": "leaf_bright",
+    "syntaxType": "sage_light",
+    "syntaxOperator": "sage_mid",
+    "syntaxPunctuation": "sage_mid",
+
+    "thinkingOff": "pine_dark",
+    "thinkingMinimal": "moss_mid",
+    "thinkingLow": "sage_mid",
+    "thinkingMedium": "sage_light",
+    "thinkingHigh": "leaf_bright",
+    "thinkingXhigh": "leaf_bright",
+    "thinkingMax": "leaf_bright",
+
+    "bashMode": "leaf_bright"
+  },
+  "export": {
+    "pageBg": "deep_shadow",
+    "cardBg": "forest_shadow",
+    "infoBg": "pine_dark"
+  }
+}
