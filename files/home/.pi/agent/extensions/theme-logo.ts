@@ -11,36 +11,48 @@
 
 import fs from "node:fs";
 import {
+	type ExtensionAPI,
 	getAgentDir,
 	keyHint,
 	keyText,
 	rawKeyHint,
 	SettingsManager,
+	type Theme,
 	VERSION,
 } from "@earendil-works/pi-coding-agent";
-import { isAppleTerminalSession, parseColor, Text } from "@earendil-works/pi-tui";
+import {
+	type Color,
+	isAppleTerminalSession,
+	parseColor,
+	Text,
+} from "@earendil-works/pi-tui";
 
-const BRAND_COLORS = {
+type LogoPart = "top" | "left" | "right";
+type ThemeLogoColors = Record<LogoPart, Color>;
+
+const BRAND_COLORS: ThemeLogoColors = {
 	top: parseColor("#e48a7a"),
 	left: parseColor("#4f8eb3"),
 	right: parseColor("#eab65d"),
 };
 
-const LOGO_VARS = {
+const LOGO_VARS: Record<LogoPart, string> = {
 	top: "logo_top",
 	left: "logo_left",
 	right: "logo_right",
 };
 
-function resolveThemeLogoColors(theme) {
-	const colors = { ...BRAND_COLORS };
+function resolveThemeLogoColors(theme: Theme): ThemeLogoColors {
+	const colors: ThemeLogoColors = { ...BRAND_COLORS };
 	if (!theme.sourcePath) return colors;
 
 	try {
-		const themeJson = JSON.parse(fs.readFileSync(theme.sourcePath, "utf8"));
+		const themeJson = JSON.parse(fs.readFileSync(theme.sourcePath, "utf8")) as {
+			vars?: Record<string, unknown>;
+		};
 		const vars = themeJson.vars ?? {};
 
-		const resolve = (value, seen = new Set()) => {
+		const resolve = (value: unknown, seen = new Set<string>()): Color | undefined => {
 			if (typeof value === "number") return parseColor(value);
 			if (typeof value !== "string" || value === "") return undefined;
 			if (value.startsWith("#") || /^ok(lch|hsl)\(/i.test(value)) {
@@ -51,7 +63,7 @@ function resolveThemeLogoColors(theme) {
 			return resolve(vars[value], seen);
 		};
 
-		for (const [part, varName] of Object.entries(LOGO_VARS)) {
+		for (const [part, varName] of Object.entries(LOGO_VARS) as [LogoPart, string][]) {
 			if (!(varName in vars)) continue;
 			const color = resolve(vars[varName]);
 			if (color) colors[part] = color;
@@ -63,8 +75,8 @@ function resolveThemeLogoColors(theme) {
 	return colors;
 }
 
-function logoLines(theme, colors) {
-	const stylize = (glyph, fg, bg) =>
+function logoLines(theme: Theme, colors: ThemeLogoColors): [string, string] {
+	const stylize = (glyph: string, fg: Color, bg?: Color) =>
 		theme.style(glyph, bg ? { fg, bg } : { fg });
 
 	return [
@@ -73,12 +85,13 @@ function logoLines(theme, colors) {
 	];
 }
 
-function wordmark(theme, colors) {
+function wordmark(theme: Theme, colors: ThemeLogoColors): string {
 	return `${theme.style("P", { fg: colors.top })}${theme.style("i", { fg: colors.right })}`;
 }
 
-function expandedInstructions() {
-	const hint = (keybinding, description) => keyHint(keybinding, description);
+function expandedInstructions(): string {
+	const hint = (keybinding: Parameters<typeof keyHint>[0], description: string) =>
+		keyHint(keybinding, description);
 	return [
 		hint("app.interrupt", "to interrupt"),
 		hint("app.clear", "to clear"),
@@ -106,27 +119,29 @@ function expandedInstructions() {
 }
 
 class ThemedLogoHeader extends Text {
-	constructor(theme) {
+	private readonly theme: Theme;
+	private expanded = false;
+	private stale = true;
+	private colors: ThemeLogoColors | undefined;
+
+	constructor(theme: Theme) {
 		super("", 1, 0);
 		this.theme = theme;
-		this.expanded = false;
-		this.stale = true;
-		this.colors = undefined;
 	}
 
-	setExpanded(expanded) {
+	setExpanded(expanded: boolean): void {
 		if (this.expanded === expanded) return;
 		this.expanded = expanded;
 		this.invalidate();
 	}
 
-	invalidate() {
+	invalidate(): void {
 		super.invalidate();
 		this.stale = true;
 		this.colors = undefined;
 	}
 
-	render(width) {
+	render(width: number): readonly string[] {
 		if (this.stale) {
 			this.stale = false;
 			this.setText(this.build());
@@ -134,16 +149,16 @@ class ThemedLogoHeader extends Text {
 		return super.render(width);
 	}
 
-	build() {
+	build(): string {
 		const theme = this.theme;
-		if (!this.colors) this.colors = resolveThemeLogoColors(theme);
+		const colors = (this.colors ??= resolveThemeLogoColors(theme));
 
-		const withLogo = (hints) => {
+		const withLogo = (hints: string): string => {
 			const version = theme.fg("dim", `v${VERSION}`);
 			if (isAppleTerminalSession()) {
-				return `${wordmark(theme, this.colors)} ${version}\n${hints}`;
+				return `${wordmark(theme, colors)} ${version}\n${hints}`;
 			}
-			const [top, bottom] = logoLines(theme, this.colors);
+			const [top, bottom] = logoLines(theme, colors);
 			return `${top} ${version}\n${bottom} ${hints}`;
 		};
 
@@ -171,7 +186,7 @@ class ThemedLogoHeader extends Text {
 	}
 }
 
-export default function (pi) {
+export default function (pi: ExtensionAPI) {
 	pi.on("session_start", async (_event, ctx) => {
 		if (ctx.mode !== "tui") return;
 		const settings = SettingsManager.create(ctx.cwd, getAgentDir());
