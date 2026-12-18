@@ -37,3 +37,23 @@ sbx run ./path/to/pi-co /path/to/example-project
 pi-co() {
   sbx run ./path/to/pi-co "${1:-.}"
 }
+```
+
+## Configuration
+
+### LLM Providers
+
+To add support for another LLM provider, edit `spec.yaml` to add the
+corresponding hostname under `permissions.network.allow`, along with the
+required credentials as its own service under `credentials`. Then, set a custom
+secret using:
+
+```bash
+sbx secret set-custom --host HOSTNAME --env PROVIDER_API_KEY --value YOUR_PROVIDER_API_KEY
+```
+
+### Extensions, Skills, & Themes
+
+Custom extensions, skills, and themes all live under `files/home/.pi/agent/`.
+Extensions installed via npm are declared in `spec.yaml` under
+`setup.files.content`.
