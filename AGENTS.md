@@ -1,6 +1,6 @@
 # Agent Instructions
 
-Pico is ...
+Pi-Co is ...
 
 Before making any changes, read the relevant documentation in `docs/` and follow its conventions:
 
