@@ -30,7 +30,7 @@ sbx run ./path/to/pi-co /path/to/example-project
 
 > Note: sbx requires relative local kit references to start with `./`
 
-4. (Optional Set a GitHub personal access token (PAT):
+4. (Optional) Set a GitHub personal access token (PAT):
 
 ```bash
 sbx secret set github
