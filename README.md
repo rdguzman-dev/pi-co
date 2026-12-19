@@ -30,7 +30,13 @@ sbx run ./path/to/pi-co /path/to/example-project
 
 > Note: sbx requires relative local kit references to start with `./`
 
-4. (Optional) Create an alias:
+4. (Optional Set a GitHub personal access token (PAT):
+
+```bash
+sbx secret set github
+```
+
+5. (Optional) Create an alias:
 
 ```bash
 # Example alias for .bashrc or .zshrc
