@@ -6,6 +6,7 @@ Pi-Co extends the standard Pi setup with:
 
 - **Sandboxed execution:** Runs Pi inside a Docker Sandbox (`sbx`) for an isolated development environment.
 - **DeepSeek support:** Additional configuration for using DeepSeek models within Pi.
+- **Mistral support:** Additional configuration for using Mistral models within Pi.
 - **Custom skills:** A personal collection of reusable skills tailored to my agentic engineering workflow.
 
 ## Setup
@@ -16,10 +17,11 @@ Pi-Co extends the standard Pi setup with:
 git clone https://github.com/rdguzman-dev/pi-co.git pi-co
 ```
 
-2. Create a custom secret:
+2. Create custom secrets:
 
 ```bash
 sbx secret set-custom --host api.deepseek.com --env DEEPSEEK_API_KEY --value YOUR_DEEPSEEK_API_KEY
+sbx secret set-custom --host api.mistral.ai --env MISTRAL_API_KEY --value YOUR_MISTRAL_API_KEY
 ```
 
 3. Run the agent sandbox:
