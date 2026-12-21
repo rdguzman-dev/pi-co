@@ -1,0 +1,27 @@
+{
+  "providers": {
+    "mistral": {
+      "apiKey": "$MISTRAL_API_KEY",
+      "models": [
+        {
+          "id": "mistral-5-flash",
+          "name": "Mistral 5 Flash",
+          "api": "mistral-conversations",
+          "baseUrl": "https://api.mistral.ai",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": null,
+            "high": "high",
+            "xhigh": null,
+            "max": "max"
+          },
+          "input": ["text", "image"],
+          "contextWindow": 1048576
+        }
+      ]
+    }
+  }
+}

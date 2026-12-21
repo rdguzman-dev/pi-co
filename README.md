@@ -58,6 +58,25 @@ secret using:
 sbx secret set <provider>
 ```
 
+Pi-Co defaults to `mistral/mistral-5-flash` at `high` thinking when
+`MISTRAL_API_KEY` is configured. The kit bundles a temporary entry in
+[`files/home/.pi/agent/models.json`](files/home/.pi/agent/models.json) because
+Pi 1.10.0's bundled catalog does not include Flash. The entry extends the
+built-in Mistral provider without needing to fetch a catalog from `pi.dev`.
+Remove the entry once the Pi catalog available to the sandbox includes
+`mistral-5-flash`.
+
+Run `bash tests/mistral-catalog.sh` to check that the offline catalog lists
+Flash alongside the bundled Mistral models. It does not need a real API key.
+To smoke-test the startup default with credentials configured, run this inside
+the sandbox and check that the session shows `mistral-5-flash` at `high`:
+
+```bash
+pi --offline --no-session --no-tools 'Reply with OK.'
+```
+
+`--offline` skips startup network operations, but the prompt still calls Mistral.
+
 ### Extensions, Skills, & Themes
 
 Custom extensions, skills, and themes all live under `files/home/.pi/agent/`.
