@@ -82,11 +82,10 @@ Configure it in `files/home/.pi/agent/skill-models.json` (mounted as
 ```
 
 Each top-level key is a skill name. `provider` and `model` must be set
-together, and `thinkingLevel` accepts `off`, `minimal`, `low`, `medium`, `high`,
-`xhigh`, or `max`. The effective level is clamped to what the selected model
-supports (non-reasoning models always use `off`, and `xhigh`/`max` are only
-available on models that map them). A skill entry may omit `thinkingLevel`, or
-configure only a thinking level.
+together, and `thinkingLevel` accepts one of `off`, `minimal`, `low`, `medium`,
+`high`, `xhigh`, or `max`. The effective level is clamped to what the selected
+model actually supports. A skill entry may omit `thinkingLevel`, or configure
+only a thinking level on its own without `provider` or `model`.
 
 Routing applies to explicit `/skill:<name>` commands and when the model loads a
 skill's `SKILL.md`. Skills without an entry leave the session unchanged. After
