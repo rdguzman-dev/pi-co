@@ -93,8 +93,8 @@ Configure it in `files/home/.pi/agent/skill-models.json` (mounted as
 ```json
 {
   "formalize": {
-    "provider": "deepseek",
-    "model": "deepseek-flash",
+    "provider": "mistral",
+    "model": "mistral-5-flash",
     "thinkingLevel": "high"
   }
 }
