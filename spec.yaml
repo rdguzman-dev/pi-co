@@ -15,6 +15,7 @@ permissions:
   network:
     allow: # Add additional hostnames as needed
       - api.deepseek.com
+      - api.mistral.ai
       - registry.npmjs.org
 
 credentials: # Add additional services as needed
@@ -25,6 +26,14 @@ credentials: # Add additional services as needed
       proxyManaged: true
       inject:
         - domain: api.deepseek.com
+          scheme: bearer
+  - service: mistral
+    required: true
+    apiKey:
+      name: MISTRAL_API_KEY
+      proxyManaged: true
+      inject:
+        - domain: api.mistral.ai
           scheme: bearer
 
 setup:
