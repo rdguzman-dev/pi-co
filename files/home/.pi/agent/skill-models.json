@@ -1,7 +1,42 @@
 {
   "formalize": {
-    "provider": "deepseek",
-    "model": "deepseek-flash",
+    "provider": "mistral",
+    "model": "mistral-5-flash",
     "thinkingLevel": "high"
+  },
+  "implement": {
+    "provider": "mistral",
+    "model": "mistral-5-flash",
+    "thinkingLevel": "high"
+  },
+  "issue": {
+    "provider": "mistral",
+    "model": "mistral-5-flash",
+    "thinkingLevel": "high"
+  },
+  "jade": {
+    "provider": "mistral",
+    "model": "mistral-5-flash",
+    "thinkingLevel": "max"
+  },
+  "merge": {
+    "provider": "mistral",
+    "model": "mistral-5-flash",
+    "thinkingLevel": "high"
+  },
+  "roadmap": {
+    "provider": "mistral",
+    "model": "mistral-5-flash",
+    "thinkingLevel": "max"
+  },
+  "ticketize": {
+    "provider": "mistral",
+    "model": "mistral-5-flash",
+    "thinkingLevel": "max"
+  },
+  "validate": {
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "thinkingLevel": "xhigh"
   }
 }
