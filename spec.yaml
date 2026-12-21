@@ -16,6 +16,7 @@ permissions:
     allow: # Add additional hostnames as needed
       - api.deepseek.com
       - api.mistral.ai
+      - api.openai.com
       - registry.npmjs.org
 
 credentials: # Add additional services as needed
@@ -34,6 +35,14 @@ credentials: # Add additional services as needed
       proxyManaged: true
       inject:
         - domain: api.mistral.ai
+          scheme: bearer
+  - service: openai
+    required: true
+    apiKey:
+      name: OPENAI_API_KEY
+      proxyManaged: true
+      inject:
+        - domain: api.openai.com
           scheme: bearer
 
 setup:
