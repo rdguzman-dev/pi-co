@@ -63,3 +63,32 @@ sbx secret set <provider>
 Custom extensions, skills, and themes all live under `files/home/.pi/agent/`.
 Extensions installed via npm are declared in `spec.yaml` under
 `setup.files.content`.
+
+### Skill Model Routing
+
+Skills can request a preferred provider, model, and thinking level through the
+skill routing extension (`files/home/.pi/agent/extensions/skill-models.ts`).
+Configure it in `files/home/.pi/agent/skill-models.json` (mounted as
+`~/.pi/agent/skill-models.json` in the sandbox):
+
+```json
+{
+  "formalize": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "thinkingLevel": "high"
+  }
+}
+```
+
+Each top-level key is a skill name. `provider` and `model` must be set
+together, and `thinkingLevel` can be one of `off`, `minimal`, `low`, `medium`,
+`high`, `xhigh`, or `max`. A skill entry may omit `thinkingLevel`, or configure
+only a thinking level.
+
+Routing applies to explicit `/skill:<name>` commands and when the model loads a
+skill's `SKILL.md`. Skills without an entry leave the session unchanged. After
+the skill's run finishes, the provider, model, and thinking level revert to
+what was selected before the skill was invoked. Unavailable models,
+unconfigured authentication, and invalid entries produce a warning and leave
+the current selection in place.

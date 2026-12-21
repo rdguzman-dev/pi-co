@@ -1,0 +1,7 @@
+{
+  "formalize": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "thinkingLevel": "high"
+  }
+}
