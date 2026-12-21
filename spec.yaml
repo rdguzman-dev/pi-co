@@ -21,7 +21,6 @@ permissions:
 
 credentials: # Add additional services as needed
   - service: deepseek
-    required: true
     apiKey:
       name: DEEPSEEK_API_KEY
       proxyManaged: true
@@ -29,7 +28,6 @@ credentials: # Add additional services as needed
         - domain: api.deepseek.com
           scheme: bearer
   - service: mistral
-    required: true
     apiKey:
       name: MISTRAL_API_KEY
       proxyManaged: true
@@ -37,7 +35,6 @@ credentials: # Add additional services as needed
         - domain: api.mistral.ai
           scheme: bearer
   - service: openai
-    required: true
     apiKey:
       name: OPENAI_API_KEY
       proxyManaged: true
