@@ -2,16 +2,16 @@
   "formalize": {
     "provider": "mistral",
     "model": "mistral-5-flash",
-    "thinkingLevel": "high"
+    "thinkingLevel": "max"
   },
   "implement": {
-    "provider": "mistral",
-    "model": "mistral-5-flash",
+    "provider": "deepseek",
+    "model": "deepseek-flash",
     "thinkingLevel": "high"
   },
   "issue": {
-    "provider": "mistral",
-    "model": "mistral-5-flash",
+    "provider": "deepseek",
+    "model": "deepseek-flash",
     "thinkingLevel": "high"
   },
   "jade": {
@@ -20,8 +20,8 @@
     "thinkingLevel": "max"
   },
   "merge": {
-    "provider": "mistral",
-    "model": "mistral-5-flash",
+    "provider": "deepseek",
+    "model": "deepseek-flash",
     "thinkingLevel": "high"
   },
   "roadmap": {
