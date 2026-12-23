@@ -51,8 +51,8 @@ setup:
     - path: /home/agent/.pi/agent/settings.json
       content: | # Customize as needed
         {
-          "defaultProvider": "mistral",
-          "defaultModel": "mistral-5-flash",
+          "defaultProvider": "deepseek",
+          "defaultModel": "deepseek-flash",
           "defaultThinkingLevel": "high",
           "packages": [
             "npm:pi-image-paste"
