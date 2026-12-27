@@ -99,24 +99,3 @@ the skill's run finishes, the provider, model, and thinking level revert to
 what was selected before the skill was invoked. Unavailable models,
 unconfigured authentication, and invalid entries produce a warning and leave
 the current selection in place.
-
-### Fullscreen Prompt Navigation
-
-Pi-Co binds `Ctrl+Tab` to jump forward through the fullscreen transcript to
-the next user prompt or final assistant response, skipping intermediate
-thinking blocks, tool calls, and tool results. Navigation follows the rendered
-transcript, so it works in both live and resumed conversations. Repeated
-presses stop at the last marked message, and reverse navigation stops at the
-first.
-
-| Action | Shortcut |
-| --- | --- |
-| Jump to next prompt or final response | `Ctrl+Tab`, `Ctrl+Shift+Down`, `Ctrl+Down` |
-| Jump to previous prompt or final response | `Ctrl+Shift+Up`, `Ctrl+Up` (`Ctrl+Up` on Windows and WSL) |
-
-Prompt navigation applies only in fullscreen mode (`tuiMode` defaults to
-`fullscreen`). Regular terminal mode, `Tab` completion, and existing
-keybindings are unchanged. `Ctrl+Tab` requires a terminal that reports it as a
-distinct key event, such as one using the Kitty keyboard protocol. In terminals
-that send plain `Tab` for `Ctrl+Tab`, use `Ctrl+Down` or enable extended key
-reporting.
