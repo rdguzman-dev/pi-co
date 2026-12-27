@@ -1,0 +1,4 @@
+{
+  "$schema": "https://pi.dev/schemas/keybindings.schema.json",
+  "tui.altScreen.nextPrompt": ["ctrl+tab", "ctrl+shift+down", "ctrl+down"]
+}
