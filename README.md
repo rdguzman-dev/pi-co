@@ -28,15 +28,6 @@ sbx secret set <provider>
 sbx settings set clipboard.textCopy true
 ```
 
-Pi's fullscreen copy-on-select writes through the sandbox's `wl-copy` shim.
-Docker Sandbox blocks that shim from changing the host clipboard by default, so
-copying fails with `Clipboard unavailable` until this host-side permission is
-enabled. The setting persists on the host and applies to existing and newly
-created sandboxes. Installing `wl-clipboard` in the sandbox does not replace the
-shim or grant host clipboard access. On a Linux host, copying also requires a
-graphical session and a clipboard tool such as `wl-copy` for Wayland or `xclip`
-for X11.
-
 4. Run the agent sandbox:
 
 ```bash
