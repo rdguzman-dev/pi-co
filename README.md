@@ -22,7 +22,22 @@ git clone https://github.com/rdguzman-dev/pi-co.git pi-co
 sbx secret set <provider>
 ```
 
-3. Run the agent sandbox:
+3. Enable host clipboard text copy:
+
+```bash
+sbx settings set clipboard.textCopy true
+```
+
+Pi's fullscreen copy-on-select writes through the sandbox's `wl-copy` shim.
+Docker Sandbox blocks that shim from changing the host clipboard by default, so
+copying fails with `Clipboard unavailable` until this host-side permission is
+enabled. The setting persists on the host and applies to existing and newly
+created sandboxes. Installing `wl-clipboard` in the sandbox does not replace the
+shim or grant host clipboard access. On a Linux host, copying also requires a
+graphical session and a clipboard tool such as `wl-copy` for Wayland or `xclip`
+for X11.
+
+4. Run the agent sandbox:
 
 ```bash
 sbx run ./path/to/pi-co /path/to/example-project
@@ -30,13 +45,13 @@ sbx run ./path/to/pi-co /path/to/example-project
 
 > Note: sbx requires relative local kit references to start with `./`
 
-4. (Optional) Set a GitHub personal access token (PAT):
+5. (Optional) Set a GitHub personal access token (PAT):
 
 ```bash
 sbx secret set github
 ```
 
-5. (Optional) Create an alias:
+6. (Optional) Create an alias:
 
 ```bash
 # Example alias for .bashrc or .zshrc
